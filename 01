@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Septic Tank Calculator - IS 2470 & IS 1172 Compliant</title>
+    <style>:root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* Common style patterns - updated for dark mode */
+    --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    --focus-outline: 2px solid var(--color-primary);
+    --status-bg-opacity: 0.15;
+    --status-border-opacity: 0.25;
+    --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Data attribute for manual theme switching */
+[data-color-scheme="dark"] {
+  /* RGB versions for opacity control (dark mode) */
+  --color-gray-400-rgb: 119, 124, 124;
+  --color-teal-300-rgb: 50, 184, 198;
+  --color-gray-300-rgb: 167, 169, 169;
+  --color-gray-200-rgb: 245, 245, 245;
+
+  /* Colorful background palette - Dark Mode */
+  --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+  --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+  --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+  --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+  --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+  --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+  --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+  --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+  /* Semantic Color Tokens (Dark Mode) */
+  --color-background: var(--color-charcoal-700);
+  --color-surface: var(--color-charcoal-800);
+  --color-text: var(--color-gray-200);
+  --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+  --color-primary: var(--color-teal-300);
+  --color-primary-hover: var(--color-teal-400);
+  --color-primary-active: var(--color-teal-800);
+  --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+  --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-error: var(--color-red-400);
+  --color-success: var(--color-teal-300);
+  --color-warning: var(--color-orange-400);
+  --color-info: var(--color-gray-300);
+  --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+  --color-btn-primary-text: var(--color-slate-900);
+  --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+  --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+  /* Common style patterns - updated for dark mode */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for dark mode */
+  --color-success-rgb: var(--color-teal-300-rgb);
+  --color-error-rgb: var(--color-red-400-rgb);
+  --color-warning-rgb: var(--color-orange-400-rgb);
+  --color-info-rgb: var(--color-gray-300-rgb);
+}
+
+[data-color-scheme="light"] {
+  /* RGB versions for opacity control (light mode) */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+  /* RGB versions for light mode */
+  --color-success-rgb: var(--color-teal-500-rgb);
+  --color-error-rgb: var(--color-red-500-rgb);
+  --color-warning-rgb: var(--color-orange-500-rgb);
+  --color-info-rgb: var(--color-slate-500-rgb);
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+code,
+pre {
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--font-size-base) * 0.95);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+code {
+  padding: var(--space-1) var(--space-4);
+}
+
+pre {
+  padding: var(--space-16);
+  margin: var(--space-16) 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-secondary);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+textarea.form-control {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+select.form-control {
+  padding: var(--space-8) var(--space-12);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+/* Add a dark mode specific caret */
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+/* Also handle data-color-scheme */
+[data-color-scheme="dark"] select.form-control {
+  background-image: var(--select-caret-dark);
+}
+
+[data-color-scheme="light"] select.form-control {
+  background-image: var(--select-caret-light);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators - simplified with CSS variables */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(
+    var(--color-success-rgb, 33, 128, 141),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-success);
+  border: 1px solid
+    rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(
+    var(--color-error-rgb, 192, 21, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-error);
+  border: 1px solid
+    rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(
+    var(--color-warning-rgb, 168, 75, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-warning);
+  border: 1px solid
+    rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(
+    var(--color-info-rgb, 98, 108, 113),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-info);
+  border: 1px solid
+    rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.m-0 {
+  margin: 0;
+}
+.mt-8 {
+  margin-top: var(--space-8);
+}
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+.mx-8 {
+  margin-left: var(--space-8);
+  margin-right: var(--space-8);
+}
+.my-8 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.p-0 {
+  padding: 0;
+}
+.py-8 {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.px-8 {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.px-16 {
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.block {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Dark mode specifics */
+[data-color-scheme="dark"] .btn--outline {
+  border: 1px solid var(--color-border-secondary);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+/* END PERPLEXITY DESIGN SYSTEM */
+/* Additional styles for the Septic Tank Calculator */
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-32);
+  padding: var(--space-24) 0;
+  background: var(--color-bg-1);
+  border-radius: var(--radius-lg);
+}
+
+.header h1 {
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+.subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-16);
+}
+
+.description {
+  max-width: 800px;
+  margin: 0 auto;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--space-16);
+}
+
+/* Correction Notice Styling */
+.correction-notice {
+  background: var(--color-bg-3);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  border-radius: var(--radius-base);
+  padding: var(--space-16);
+  margin: var(--space-16) auto 0;
+  max-width: 600px;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-32);
+  margin-bottom: var(--space-32);
+}
+
+@media (max-width: 768px) {
+  .calculator-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+}
+
+/* Input Section Styling */
+.input-section .card {
+  background: var(--color-bg-1);
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.input-section .card:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.input-section h2 {
+  color: var(--color-text);
+  margin-bottom: var(--space-20);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.input-section h2::before {
+  content: "⚙️";
+  font-size: var(--font-size-xl);
+}
+
+/* Dimension Note Styling */
+.dimension-note {
+  background: var(--color-bg-3);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius-base);
+  padding: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.dimension-note p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Results Section Styling */
+.results-section .card {
+  background: var(--color-bg-3);
+  border: 2px solid rgba(34, 197, 94, 0.2);
+}
+
+.results-section h2 {
+  color: var(--color-text);
+  margin-bottom: var(--space-20);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.results-section h2::before {
+  content: "📊";
+  font-size: var(--font-size-xl);
+}
+
+/* Advanced Options Toggle */
+.advanced-toggle {
+  margin: var(--space-20) 0;
+}
+
+#advancedToggle {
+  width: 100%;
+  justify-content: space-between;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+#advancedToggle:hover {
+  background: var(--color-secondary-hover);
+}
+
+.advanced-options {
+  margin-top: var(--space-16);
+  padding: var(--space-16);
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.advanced-options.show {
+  animation: slideDown var(--duration-normal) var(--ease-standard);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 300px;
+  }
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+
+/* Tooltips */
+.tooltip {
+  position: relative;
+  cursor: help;
+  color: var(--color-text-secondary);
+  margin-left: var(--space-4);
+}
+
+.tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-charcoal-800);
+  color: var(--color-white);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration-fast) var(--ease-standard);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--color-charcoal-800);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.tooltip:hover::before,
+.tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: calc(100% + 5px);
+}
+
+/* Result Summary */
+.result-summary {
+  background: rgba(34, 197, 94, 0.1);
+  padding: var(--space-20);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-24);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-12);
+}
+
+.result-item:last-child {
+  margin-bottom: 0;
+}
+
+.result-label {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.result-value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+/* Dimension Guarantee Styling */
+.dimension-guarantee {
+  margin-top: var(--space-16);
+  padding: var(--space-8) var(--space-12);
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.guarantee-text {
+  color: var(--color-success);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+}
+
+/* Calculation Breakdown */
+.calculation-breakdown {
+  margin-bottom: var(--space-24);
+}
+
+.calculation-breakdown h3 {
+  color: var(--color-text);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-xl);
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.breakdown-item:last-child {
+  border-bottom: none;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+/* Standard Comparison */
+.standard-comparison {
+  margin-bottom: var(--space-24);
+}
+
+.standard-comparison h3 {
+  color: var(--color-text);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-xl);
+}
+
+.comparison-table {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+}
+
+.comparison-header,
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  align-items: center;
+}
+
+.comparison-header {
+  background: var(--color-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+}
+
+.comparison-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.comparison-row:nth-child(even) {
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.comparison-row.recommended {
+  background: rgba(34, 197, 94, 0.15);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Construction Specifications */
+.construction-specs {
+  margin-bottom: var(--space-24);
+}
+
+.construction-specs h3 {
+  color: var(--color-text);
+  margin-bottom: var(--space-16);
+  font-size: var(--font-size-xl);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+}
+
+@media (max-width: 768px) {
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spec-item {
+  padding: var(--space-12);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+}
+
+.spec-item strong {
+  display: block;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.spec-item span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Corrected Spec Styling */
+.corrected-spec {
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.corrected-spec strong {
+  color: var(--color-success);
+}
+
+.corrected-spec span {
+  color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Code References */
+.code-references {
+  margin-bottom: var(--space-24);
+  padding: var(--space-16);
+  background: var(--color-bg-8);
+  border-radius: var(--radius-base);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.code-references h4 {
+  color: var(--color-text);
+  margin-bottom: var(--space-12);
+  font-size: var(--font-size-lg);
+}
+
+.code-ref {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-8);
+}
+
+.code-ref:last-child {
+  margin-bottom: 0;
+}
+
+/* Correction Reference Styling */
+.correction-ref {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Result Actions */
+.result-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-20);
+}
+
+/* Validation Messages */
+.validation-messages {
+  margin-top: var(--space-16);
+}
+
+.validation-message {
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-base);
+  margin-bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.validation-message.warning {
+  background: rgba(var(--color-warning-rgb), 0.1);
+  border: 1px solid rgba(var(--color-warning-rgb), 0.3);
+  color: var(--color-warning);
+}
+
+.validation-message.error {
+  background: rgba(var(--color-error-rgb), 0.1);
+  border: 1px solid rgba(var(--color-error-rgb), 0.3);
+  color: var(--color-error);
+}
+
+.validation-message.info {
+  background: rgba(var(--color-info-rgb), 0.1);
+  border: 1px solid rgba(var(--color-info-rgb), 0.3);
+  color: var(--color-info);
+}
+
+/* Loading States */
+.calculating {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.calculating .btn--primary {
+  background: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+/* Animations */
+.card {
+  animation: fadeIn var(--duration-normal) var(--ease-standard);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-16) var(--space-12);
+  }
+  
+  .header {
+    padding: var(--space-16) var(--space-12);
+  }
+  
+  .header h1 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .comparison-header,
+  .comparison-row {
+    grid-template-columns: 1fr 1fr;
+    font-size: var(--font-size-xs);
+  }
+  
+  .result-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .correction-notice {
+    font-size: var(--font-size-sm);
+    padding: var(--space-12);
+  }
+
+  .dimension-guarantee {
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .guarantee-text {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .form-actions,
+  .result-actions,
+  .advanced-toggle {
+    display: none;
+  }
+  
+  .calculator-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .correction-notice,
+  .dimension-guarantee,
+  .corrected-spec {
+    border: 2px solid #28a745;
+  }
+}
+
+/* Dark Mode Enhancements for New Elements */
+@media (prefers-color-scheme: dark) {
+  .correction-notice {
+    background: var(--color-bg-3);
+    border-color: rgba(50, 184, 198, 0.4);
+  }
+  
+  .dimension-guarantee {
+    background: rgba(50, 184, 198, 0.2);
+    border-color: rgba(50, 184, 198, 0.4);
+  }
+  
+  .guarantee-text {
+    color: var(--color-teal-300);
+  }
+  
+  .corrected-spec {
+    border-color: rgba(50, 184, 198, 0.4);
+    background: rgba(50, 184, 198, 0.15);
+  }
+  
+  .corrected-spec strong,
+  .corrected-spec span {
+    color: var(--color-teal-300);
+  }
+  
+  .correction-ref {
+    color: var(--color-teal-300);
+  }
+}
+
+[data-color-scheme="dark"] .correction-notice {
+  background: var(--color-bg-3);
+  border-color: rgba(50, 184, 198, 0.4);
+}
+
+[data-color-scheme="dark"] .dimension-guarantee {
+  background: rgba(50, 184, 198, 0.2);
+  border-color: rgba(50, 184, 198, 0.4);
+}
+
+[data-color-scheme="dark"] .guarantee-text {
+  color: var(--color-teal-300);
+}
+
+[data-color-scheme="dark"] .corrected-spec {
+  border-color: rgba(50, 184, 198, 0.4);
+  background: rgba(50, 184, 198, 0.15);
+}
+
+[data-color-scheme="dark"] .corrected-spec strong,
+[data-color-scheme="dark"] .corrected-spec span {
+  color: var(--color-teal-300);
+}
+
+[data-color-scheme="dark"] .correction-ref {
+  color: var(--color-teal-300);
+}</style>
+  
+  <Script>// Septic Tank Calculator - IS 2470 & IS 1172 Compliant
+// Data from IS standards - CORRECTED with 900mm minimums for all dimensions
+const buildingData = {
+  "residential": {
+    "name": "Residential Buildings",
+    "waterConsumption": {
+      "ewsLig": 135,
+      "fullFlushing": 200,
+      "default": 150
+    },
+    "description": "Houses, flats, residential colonies, hostel type accommodations"
+  },
+  "commercial": {
+    "name": "Commercial Buildings", 
+    "categories": {
+      "offices": {"name": "Offices", "consumption": 45},
+      "hotels_3star": {"name": "Hotels (up to 3 star)", "consumption": 180},
+      "hotels_4star": {"name": "Hotels (4 star and above)", "consumption": 320},
+      "restaurants": {"name": "Restaurants", "consumption": 70, "unit": "per seat"},
+      "cinemas": {"name": "Cinemas/Theatres", "consumption": 15, "unit": "per seat"},
+      "factories_bath": {"name": "Factories (with bathrooms)", "consumption": 45},
+      "factories_no_bath": {"name": "Factories (without bathrooms)", "consumption": 30}
+    }
+  },
+  "institutional": {
+    "name": "Public/Institutional Buildings",
+    "categories": {
+      "schools_day": {"name": "Schools (day scholars)", "consumption": 45},
+      "schools_boarding": {"name": "Schools (boarding)", "consumption": 135},
+      "hostels": {"name": "Hostels", "consumption": 135},
+      "hospitals_small": {"name": "Hospitals (≤100 beds)", "consumption": 340, "unit": "per bed"},
+      "hospitals_large": {"name": "Hospitals (>100 beds)", "consumption": 450, "unit": "per bed"},
+      "medical_quarters": {"name": "Medical quarters", "consumption": 135},
+      "railways": {"name": "Railway stations", "consumption": 45}
+    }
+  }
+};
+
+// CORRECTED standard sizes with 900mm minimums for ALL dimensions
+const standardSizes = [
+  {"users": "1-5", "capacity": 1000, "length": 1800, "width": 900, "depth": 900, "cleaningInterval": "1 year"},
+  {"users": "6-10", "capacity": 2000, "length": 2000, "width": 900, "depth": 1300, "cleaningInterval": "1 year"},
+  {"users": "11-15", "capacity": 3000, "length": 2600, "width": 1050, "depth": 1300, "cleaningInterval": "1.5 years"},
+  {"users": "16-20", "capacity": 4000, "length": 3000, "width": 1200, "depth": 1300, "cleaningInterval": "1.5 years"},
+  {"users": "21-25", "capacity": 5500, "length": 3600, "width": 1400, "depth": 1300, "cleaningInterval": "2 years"},
+  {"users": "26-50", "capacity": 7500, "length": 4000, "width": 1400, "depth": 1300, "cleaningInterval": "2 years"}
+];
+
+// CORRECTED IS 2470 Standards with 900mm minimums for ALL dimensions
+const is2470Standards = {
+  minimumWidth: 900,
+  minimumLength: 900,
+  minimumDepth: 900,
+  minimumCapacity: 1000,
+  lengthToWidthRatio: {min: 2, max: 4},
+  freeboard: 300,
+  sludgeRate: 30,
+  detentionTime: 24
+};
+
+class SepticTankCalculator {
+  constructor() {
+    this.currentCalculation = null;
+    this.initializeElements();
+    this.attachEventListeners();
+  }
+
+  initializeElements() {
+    // Form elements
+    this.buildingTypeSelect = document.getElementById('buildingType');
+    this.subcategorySelect = document.getElementById('subcategory');
+    this.residentialTypeSelect = document.getElementById('residentialType');
+    this.usersInput = document.getElementById('users');
+    this.customConsumptionInput = document.getElementById('customConsumption');
+    this.cleaningIntervalInput = document.getElementById('cleaningInterval');
+    this.detentionTimeInput = document.getElementById('detentionTime');
+    
+    // Groups and containers
+    this.subcategoryGroup = document.getElementById('subcategoryGroup');
+    this.residentialTypeGroup = document.getElementById('residentialTypeGroup');
+    this.advancedOptions = document.getElementById('advancedOptions');
+    this.resultsCard = document.getElementById('resultsCard');
+    this.validationMessages = document.getElementById('validationMessages');
+    
+    // Buttons
+    this.calculateBtn = document.getElementById('calculateBtn');
+    this.resetBtn = document.getElementById('resetBtn');
+    this.advancedToggle = document.getElementById('advancedToggle');
+    this.downloadBtn = document.getElementById('downloadBtn');
+    
+    // Result elements
+    this.tankCapacity = document.getElementById('tankCapacity');
+    this.tankDimensions = document.getElementById('tankDimensions');
+    this.dailyWastewater = document.getElementById('dailyWastewater');
+    this.sludgeVolume = document.getElementById('sludgeVolume');
+    this.liquidVolume = document.getElementById('liquidVolume');
+    this.totalCapacity = document.getElementById('totalCapacity');
+    this.comparisonTable = document.getElementById('comparisonTable');
+    this.cleaningRecommendation = document.getElementById('cleaningRecommendation');
+    
+    // Labels
+    this.usersLabel = document.getElementById('usersLabel');
+
+    // Log to verify elements are found
+    console.log('Building type select:', this.buildingTypeSelect);
+    console.log('Calculate button:', this.calculateBtn);
+  }
+
+  attachEventListeners() {
+    // Building type change handler
+    if (this.buildingTypeSelect) {
+      this.buildingTypeSelect.addEventListener('change', (e) => {
+        console.log('Building type changed to:', e.target.value);
+        this.handleBuildingTypeChange();
+      });
+    }
+
+    // Subcategory change handler  
+    if (this.subcategorySelect) {
+      this.subcategorySelect.addEventListener('change', () => this.handleSubcategoryChange());
+    }
+
+    // Residential type change handler
+    if (this.residentialTypeSelect) {
+      this.residentialTypeSelect.addEventListener('change', () => this.updateWaterConsumption());
+    }
+
+    // Button handlers
+    if (this.calculateBtn) {
+      this.calculateBtn.addEventListener('click', () => {
+        console.log('Calculate button clicked');
+        this.calculate();
+      });
+    }
+
+    if (this.resetBtn) {
+      this.resetBtn.addEventListener('click', () => this.reset());
+    }
+
+    if (this.advancedToggle) {
+      this.advancedToggle.addEventListener('click', () => this.toggleAdvancedOptions());
+    }
+
+    if (this.downloadBtn) {
+      this.downloadBtn.addEventListener('click', () => this.downloadReport());
+    }
+    
+    // Input validation handlers
+    if (this.usersInput) {
+      this.usersInput.addEventListener('input', () => this.validateInputs());
+    }
+
+    if (this.customConsumptionInput) {
+      this.customConsumptionInput.addEventListener('input', () => this.validateInputs());
+    }
+
+    console.log('Event listeners attached successfully');
+  }
+
+  handleBuildingTypeChange() {
+    const buildingType = this.buildingTypeSelect.value;
+    console.log('Handling building type change:', buildingType);
+    
+    if (buildingType === 'residential') {
+      this.subcategoryGroup.style.display = 'none';
+      this.residentialTypeGroup.style.display = 'block';
+      this.usersLabel.textContent = 'Number of Residents';
+    } else if (buildingType && buildingData[buildingType] && buildingData[buildingType].categories) {
+      this.populateSubcategories(buildingType);
+      this.subcategoryGroup.style.display = 'block';
+      this.residentialTypeGroup.style.display = 'none';
+    } else {
+      this.subcategoryGroup.style.display = 'none';
+      this.residentialTypeGroup.style.display = 'none';
+    }
+    
+    this.hideResults();
+  }
+
+  populateSubcategories(buildingType) {
+    const categories = buildingData[buildingType].categories;
+    this.subcategorySelect.innerHTML = '<option value="">Select Category</option>';
+    
+    Object.keys(categories).forEach(key => {
+      const option = document.createElement('option');
+      option.value = key;
+      option.textContent = categories[key].name;
+      this.subcategorySelect.appendChild(option);
+    });
+  }
+
+  handleSubcategoryChange() {
+    const subcategory = this.subcategorySelect.value;
+    const buildingType = this.buildingTypeSelect.value;
+    
+    if (subcategory && buildingType) {
+      const categoryData = buildingData[buildingType].categories[subcategory];
+      const unit = categoryData.unit || 'users';
+      
+      if (unit === 'per seat') {
+        this.usersLabel.textContent = 'Number of Seats';
+      } else if (unit === 'per bed') {
+        this.usersLabel.textContent = 'Number of Beds';
+      } else {
+        this.usersLabel.textContent = 'Number of Users';
+      }
+    }
+    
+    this.hideResults();
+  }
+
+  updateWaterConsumption() {
+    // This is handled in the calculation logic
+    this.hideResults();
+  }
+
+  toggleAdvancedOptions() {
+    const isVisible = this.advancedOptions.style.display !== 'none';
+    this.advancedOptions.style.display = isVisible ? 'none' : 'block';
+    
+    const toggleIcon = document.getElementById('toggleIcon');
+    if (toggleIcon) {
+      toggleIcon.textContent = isVisible ? '+' : '−';
+    }
+    
+    if (!isVisible) {
+      this.advancedOptions.classList.add('show');
+    } else {
+      this.advancedOptions.classList.remove('show');
+    }
+  }
+
+  getWaterConsumption() {
+    const buildingType = this.buildingTypeSelect.value;
+    const customConsumption = parseFloat(this.customConsumptionInput.value);
+    
+    if (customConsumption && customConsumption > 0) {
+      return customConsumption;
+    }
+    
+    if (buildingType === 'residential') {
+      const residentialType = this.residentialTypeSelect.value;
+      return buildingData.residential.waterConsumption[residentialType];
+    } else if (buildingType && this.subcategorySelect.value) {
+      const subcategory = this.subcategorySelect.value;
+      return buildingData[buildingType].categories[subcategory].consumption;
+    }
+    
+    return 0;
+  }
+
+  validateInputs() {
+    const users = parseInt(this.usersInput.value);
+    const waterConsumption = this.getWaterConsumption();
+    const messages = [];
+    
+    if (!users || users < 1) {
+      messages.push({type: 'error', text: 'Please enter a valid number of users/seats/beds'});
+    }
+    
+    if (!waterConsumption) {
+      messages.push({type: 'error', text: 'Please select a building type and category'});
+    }
+    
+    if (users > 100) {
+      messages.push({type: 'warning', text: 'Large facilities may require professional engineering consultation'});
+    }
+    
+    this.displayValidationMessages(messages);
+    return messages.filter(m => m.type === 'error').length === 0;
+  }
+
+  calculate() {
+    console.log('Starting calculation...');
+    
+    if (!this.validateInputs()) {
+      console.log('Validation failed');
+      return;
+    }
+    
+    const users = parseInt(this.usersInput.value);
+    const waterConsumption = this.getWaterConsumption();
+    const cleaningInterval = parseFloat(this.cleaningIntervalInput.value) || 1;
+    const detentionTime = parseFloat(this.detentionTimeInput.value) || 24;
+    
+    console.log('Calculation inputs:', { users, waterConsumption, cleaningInterval, detentionTime });
+    
+    // Calculate daily wastewater (80% of water consumption becomes wastewater)
+    const dailyWastewaterLiters = users * waterConsumption * 0.8;
+    
+    // Calculate sludge volume (30 L/person/year as per IS 2470)
+    const sludgeVolumeLiters = users * is2470Standards.sludgeRate * cleaningInterval;
+    
+    // Calculate liquid volume (detention time in days)
+    const detentionDays = detentionTime / 24;
+    const liquidVolumeLiters = dailyWastewaterLiters * detentionDays;
+    
+    // Total capacity
+    let totalCapacityLiters = liquidVolumeLiters + sludgeVolumeLiters;
+    
+    // Apply minimum capacity requirement
+    if (totalCapacityLiters < is2470Standards.minimumCapacity) {
+      totalCapacityLiters = is2470Standards.minimumCapacity;
+    }
+    
+    // Calculate dimensions with CORRECTED 900mm minimums
+    const dimensions = this.calculateDimensions(totalCapacityLiters);
+    
+    // Find recommended standard size
+    const recommendedStandard = this.findRecommendedStandardSize(users);
+    
+    this.currentCalculation = {
+      users,
+      waterConsumption,
+      cleaningInterval,
+      detentionTime,
+      dailyWastewaterLiters,
+      sludgeVolumeLiters,
+      liquidVolumeLiters,
+      totalCapacityLiters,
+      dimensions,
+      recommendedStandard
+    };
+    
+    console.log('Calculation complete:', this.currentCalculation);
+    this.displayResults();
+  }
+
+  calculateDimensions(capacityLiters) {
+    // Convert to cubic meters
+    const capacityCubicMeters = capacityLiters / 1000;
+    
+    // Start with CORRECTED minimum dimensions - ALL sides minimum 900mm
+    let width = is2470Standards.minimumWidth;  // 900mm
+    let depth = is2470Standards.minimumDepth;  // 900mm
+    let length = is2470Standards.minimumLength; // 900mm
+    
+    // Calculate required length based on capacity and maintaining L:W ratio between 2:1 and 4:1
+    let calculatedLength = (capacityCubicMeters * 1000000) / (width * depth);
+    
+    // Ensure length to width ratio is within IS 2470 limits (2:1 to 4:1)
+    const minLength = Math.max(width * is2470Standards.lengthToWidthRatio.min, is2470Standards.minimumLength);
+    const maxLength = width * is2470Standards.lengthToWidthRatio.max;
+    
+    if (calculatedLength < minLength) {
+      length = minLength;
+      // If calculated length is less than minimum, adjust other dimensions
+      const remainingVolume = (capacityCubicMeters * 1000000) / length;
+      depth = Math.max(remainingVolume / width, is2470Standards.minimumDepth);
+    } else if (calculatedLength > maxLength) {
+      length = maxLength;
+      // If calculated length is more than maximum, adjust depth
+      depth = Math.max((capacityCubicMeters * 1000000) / (length * width), is2470Standards.minimumDepth);
+    } else {
+      length = Math.max(calculatedLength, is2470Standards.minimumLength);
+    }
+    
+    // Final check: Ensure ALL dimensions meet 900mm minimum
+    length = Math.max(Math.round(length), is2470Standards.minimumLength);
+    width = Math.max(Math.round(width), is2470Standards.minimumWidth);
+    depth = Math.max(Math.round(depth), is2470Standards.minimumDepth);
+    
+    // Recalculate if dimensions were adjusted to ensure adequate capacity
+    const actualCapacity = (length * width * depth) / 1000000 * 1000;
+    if (actualCapacity < capacityLiters) {
+      // Proportionally increase dimensions while maintaining ratios and minimums
+      const scaleFactor = Math.pow(capacityLiters / actualCapacity, 1/3);
+      length = Math.max(Math.round(length * scaleFactor), is2470Standards.minimumLength);
+      width = Math.max(Math.round(width * scaleFactor), is2470Standards.minimumWidth);
+      depth = Math.max(Math.round(depth * scaleFactor), is2470Standards.minimumDepth);
+    }
+    
+    // Add freeboard to depth
+    const totalDepth = depth + is2470Standards.freeboard;
+    
+    return {
+      length: length,
+      width: width,
+      depth: depth,
+      totalDepth: totalDepth
+    };
+  }
+
+  findRecommendedStandardSize(users) {
+    for (let standard of standardSizes) {
+      const [min, max] = standard.users.split('-').map(n => parseInt(n));
+      if (users >= min && (max ? users <= max : true)) {
+        return standard;
+      }
+    }
+    return standardSizes[standardSizes.length - 1]; // Return largest if no match
+  }
+
+  displayResults() {
+    const calc = this.currentCalculation;
+    
+    // Main results
+    this.tankCapacity.textContent = `${calc.totalCapacityLiters.toLocaleString()} L`;
+    this.tankDimensions.textContent = 
+      `${calc.dimensions.length} × ${calc.dimensions.width} × ${calc.dimensions.totalDepth} mm (L×W×H)`;
+    
+    // Breakdown
+    this.dailyWastewater.textContent = `${Math.round(calc.dailyWastewaterLiters)} L/day`;
+    this.sludgeVolume.textContent = `${Math.round(calc.sludgeVolumeLiters)} L`;
+    this.liquidVolume.textContent = `${Math.round(calc.liquidVolumeLiters)} L`;
+    this.totalCapacity.textContent = `${calc.totalCapacityLiters.toLocaleString()} L`;
+    
+    // Cleaning recommendation
+    const cleaningFreq = calc.users <= 20 ? 
+      "Half yearly to yearly cleaning recommended" : 
+      "Can be cleaned every 2 years if not overloaded";
+    this.cleaningRecommendation.textContent = cleaningFreq;
+    
+    // Comparison table
+    this.displayComparisonTable();
+    
+    // Show results
+    this.resultsCard.style.display = 'block';
+    this.resultsCard.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  displayComparisonTable() {
+    const calc = this.currentCalculation;
+    
+    this.comparisonTable.innerHTML = `
+      <div class="comparison-header">
+        <div>Parameter</div>
+        <div>Calculated</div>
+        <div>IS Standard</div>
+        <div>Status</div>
+      </div>
+    `;
+    
+    const comparisons = [
+      {
+        param: 'Capacity',
+        calculated: `${calc.totalCapacityLiters.toLocaleString()} L`,
+        standard: `${calc.recommendedStandard.capacity.toLocaleString()} L`,
+        status: calc.totalCapacityLiters >= calc.recommendedStandard.capacity ? '✓ Meets' : '⚠ Below'
+      },
+      {
+        param: 'Length',
+        calculated: `${calc.dimensions.length} mm`,
+        standard: `${calc.recommendedStandard.length} mm (min: 900mm)`,
+        status: calc.dimensions.length >= is2470Standards.minimumLength ? '✓ Meets' : '✗ Below'
+      },
+      {
+        param: 'Width',
+        calculated: `${calc.dimensions.width} mm`,
+        standard: `${calc.recommendedStandard.width} mm (min: 900mm)`,
+        status: calc.dimensions.width >= is2470Standards.minimumWidth ? '✓ Meets' : '✗ Below'
+      },
+      {
+        param: 'Depth',
+        calculated: `${calc.dimensions.totalDepth} mm`,
+        standard: `${calc.recommendedStandard.depth} mm (min: 900mm)`,
+        status: calc.dimensions.depth >= is2470Standards.minimumDepth ? '✓ Meets' : '✗ Below'
+      }
+    ];
+    
+    comparisons.forEach(comp => {
+      const row = document.createElement('div');
+      row.className = 'comparison-row';
+      if (comp.status.includes('✓')) {
+        row.classList.add('recommended');
+      }
+      
+      row.innerHTML = `
+        <div><strong>${comp.param}</strong></div>
+        <div>${comp.calculated}</div>
+        <div>${comp.standard}</div>
+        <div>${comp.status}</div>
+      `;
+      
+      this.comparisonTable.appendChild(row);
+    });
+  }
+
+  displayValidationMessages(messages) {
+    if (messages.length === 0) {
+      this.validationMessages.style.display = 'none';
+      return;
+    }
+    
+    this.validationMessages.innerHTML = '';
+    messages.forEach(msg => {
+      const div = document.createElement('div');
+      div.className = `validation-message ${msg.type}`;
+      div.innerHTML = `
+        <span>${msg.type === 'error' ? '❌' : msg.type === 'warning' ? '⚠️' : 'ℹ️'}</span>
+        <span>${msg.text}</span>
+      `;
+      this.validationMessages.appendChild(div);
+    });
+    
+    this.validationMessages.style.display = 'block';
+  }
+
+  hideResults() {
+    if (this.resultsCard) {
+      this.resultsCard.style.display = 'none';
+    }
+    if (this.validationMessages) {
+      this.validationMessages.style.display = 'none';
+    }
+  }
+
+  reset() {
+    // Reset form
+    this.buildingTypeSelect.value = '';
+    this.subcategorySelect.value = '';
+    this.residentialTypeSelect.value = 'default';
+    this.usersInput.value = '';
+    this.customConsumptionInput.value = '';
+    this.cleaningIntervalInput.value = '1';
+    this.detentionTimeInput.value = '24';
+    
+    // Hide sections
+    this.subcategoryGroup.style.display = 'none';
+    this.residentialTypeGroup.style.display = 'none';
+    this.advancedOptions.style.display = 'none';
+    
+    const toggleIcon = document.getElementById('toggleIcon');
+    if (toggleIcon) {
+      toggleIcon.textContent = '+';
+    }
+    
+    // Reset labels
+    this.usersLabel.textContent = 'Number of Users';
+    
+    // Hide results
+    this.hideResults();
+    
+    // Clear current calculation
+    this.currentCalculation = null;
+  }
+
+  downloadReport() {
+    if (!this.currentCalculation) return;
+    
+    const calc = this.currentCalculation;
+    const buildingType = this.buildingTypeSelect.value;
+    const subcategory = this.subcategorySelect.value;
+    
+    const report = `
+SEPTIC TANK CALCULATION REPORT (CORRECTED WITH 900MM MINIMUMS)
+Generated on: ${new Date().toLocaleDateString('en-IN')}
+
+PROJECT PARAMETERS:
+- Building Type: ${buildingData[buildingType].name}
+${subcategory ? `- Category: ${buildingData[buildingType].categories[subcategory].name}` : ''}
+${buildingType === 'residential' ? `- Residential Type: ${this.residentialTypeSelect.selectedOptions[0].text}` : ''}
+- Number of Users: ${calc.users}
+- Water Consumption Rate: ${calc.waterConsumption} LPCD
+- Cleaning Interval: ${calc.cleaningInterval} years
+- Detention Time: ${calc.detentionTime} hours
+
+CALCULATION RESULTS:
+- Daily Wastewater Generation: ${Math.round(calc.dailyWastewaterLiters)} L/day
+- Sludge Volume: ${Math.round(calc.sludgeVolumeLiters)} L
+- Liquid Volume: ${Math.round(calc.liquidVolumeLiters)} L
+- Total Tank Capacity: ${calc.totalCapacityLiters.toLocaleString()} L
+
+RECOMMENDED DIMENSIONS (WITH CORRECTED 900MM MINIMUMS):
+- Length: ${calc.dimensions.length} mm (minimum: 900mm)
+- Width: ${calc.dimensions.width} mm (minimum: 900mm)
+- Depth (effective): ${calc.dimensions.depth} mm (minimum: 900mm)
+- Total Depth (with freeboard): ${calc.dimensions.totalDepth} mm
+
+IS STANDARD COMPARISON:
+- Standard Tank for ${calc.recommendedStandard.users} users: ${calc.recommendedStandard.capacity.toLocaleString()} L
+- Standard Dimensions: ${calc.recommendedStandard.length}×${calc.recommendedStandard.width}×${calc.recommendedStandard.depth} mm
+- Recommended Cleaning: ${calc.recommendedStandard.cleaningInterval}
+
+CONSTRUCTION SPECIFICATIONS:
+- Wall Thickness: 200mm (Brick) / 150mm (RCC)
+- Mortar: 1:3 Cement:Sand
+- Concrete Grade: M20 (minimum for RCC)
+- Minimum Sludge Retention: 25mm depth
+
+CODE REFERENCES:
+- IS 2470: Code of practice for design and construction of septic tanks
+- IS 1172: Code of basic requirements for water supply, drainage and sanitation
+
+IMPORTANT NOTES:
+- ALL DIMENSIONS CORRECTED TO 900MM MINIMUM for practical construction
+- Length, Width, and Depth are all minimum 900mm as per corrected standards
+- Ensure proper inlet and outlet arrangements
+- Provide adequate ventilation
+- Regular cleaning and maintenance as per recommended schedule
+- Consult structural engineer for foundation design
+
+This calculation uses CORRECTED minimum dimensions of 900mm for all three sides
+based on practical construction requirements while following IS 2470 and IS 1172.
+For large installations or special conditions, professional consultation is recommended.
+    `;
+    
+    const blob = new Blob([report], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Septic_Tank_Calculation_Report_Corrected_900mm_${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+// Initialize the calculator when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded, initializing calculator...');
+  try {
+    const calculator = new SepticTankCalculator();
+    console.log('Calculator initialized successfully');
+    
+    // Make calculator globally available for debugging
+    window.calculator = calculator;
+  } catch (error) {
+    console.error('Error initializing calculator:', error);
+  }
+});
+</Script>
+  
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Septic Tank Calculator</h1>
+            <p class="subtitle">IS 2470 & IS 1172 Compliant</p>
+            <p class="description">Calculate septic tank capacity and dimensions according to Indian Standards. This calculator follows IS 2470 (Code of practice for design and construction of septic tanks) and IS 1172 (Code of basic requirements for water supply, drainage and sanitation).</p>
+            
+        </header>
+
+        <div class="calculator-grid">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Septic Tank Calculator</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="buildingType">
+                                Building Type
+                                <span class="tooltip" data-tooltip="Select the type of building to determine water consumption rates as per IS 1172">ⓘ</span>
+                            </label>
+                            <select class="form-control" id="buildingType">
+                                <option value="">Select Building Type</option>
+                                <option value="residential">Residential Buildings</option>
+                                <option value="commercial">Commercial Buildings</option>
+                                <option value="institutional">Public/Institutional Buildings</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="subcategoryGroup" style="display: none;">
+                            <label class="form-label" for="subcategory">Category</label>
+                            <select class="form-control" id="subcategory">
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="residentialTypeGroup" style="display: none;">
+                            <label class="form-label" for="residentialType">Residential Type</label>
+                            <select class="form-control" id="residentialType">
+                                <option value="default">Standard Housing (150 LPCD)</option>
+                                <option value="ewsLig">EWS/LIG Housing (135 LPCD)</option>
+                                <option value="fullFlushing">Full Flushing System (200 LPCD)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="users">
+                                <span id="usersLabel">Number of Users</span>
+                                <span class="tooltip" data-tooltip="Enter the total number of people who will use the facility">ⓘ</span>
+                            </label>
+                            <input type="number" class="form-control" id="users" min="1" placeholder="Enter number">
+                        </div>
+
+                        <div class="advanced-toggle">
+                            <button type="button" class="btn btn--outline" id="advancedToggle">
+                                Advanced Options <span id="toggleIcon">+</span>
+                            </button>
+                        </div>
+
+                        <div class="advanced-options" id="advancedOptions" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label" for="customConsumption">
+                                    Custom Water Consumption (LPCD)
+                                    <span class="tooltip" data-tooltip="Override default water consumption rate">ⓘ</span>
+                                </label>
+                                <input type="number" class="form-control" id="customConsumption" min="1" placeholder="Leave blank for standard rate">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="cleaningInterval">
+                                    Sludge Cleaning Interval (Years)
+                                    <span class="tooltip" data-tooltip="How often the tank will be cleaned (default: 1-2 years)">ⓘ</span>
+                                </label>
+                                <input type="number" class="form-control" id="cleaningInterval" min="0.5" step="0.5" value="1" placeholder="1">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="detentionTime">
+                                    Detention Time (Hours)
+                                    <span class="tooltip" data-tooltip="Liquid retention time in tank (IS 2470 recommends 24 hours minimum)">ⓘ</span>
+                                </label>
+                                <input type="number" class="form-control" id="detentionTime" min="12" value="24" placeholder="24">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn--primary" id="calculateBtn">Calculate Tank</button>
+                            <button type="button" class="btn btn--secondary" id="resetBtn">Reset</button>
+                        </div>
+
+                        <div class="dimension-note">
+                            <p><strong>Note:</strong> All calculations ensure minimum dimensions of 900mm for length, width, and depth for practical construction.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section">
+                <div class="card" id="resultsCard" style="display: none;">
+                    <div class="card__body">
+                        <h2>Calculation Results</h2>
+                        
+                        <div class="result-summary">
+                            <div class="result-item">
+                                <span class="result-label">Required Capacity:</span>
+                                <span class="result-value" id="tankCapacity">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Recommended Dimensions:</span>
+                                <span class="result-value" id="tankDimensions">-</span>
+                            </div>
+                            <div class="dimension-guarantee">
+                                <span class="guarantee-text">✅ All dimensions ≥ 900mm</span>
+                            </div>
+                        </div>
+
+                        <div class="calculation-breakdown">
+                            <h3>Calculation Breakdown</h3>
+                            <div class="breakdown-item">
+                                <span>Daily Wastewater:</span>
+                                <span id="dailyWastewater">-</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Sludge Volume:</span>
+                                <span id="sludgeVolume">-</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Liquid Volume:</span>
+                                <span id="liquidVolume">-</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Total Capacity:</span>
+                                <span id="totalCapacity">-</span>
+                            </div>
+                        </div>
+
+                        <div class="standard-comparison">
+                            <h3>IS 2470 Standard Comparison</h3>
+                            <div class="comparison-table" id="comparisonTable">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="construction-specs">
+                            <h3>Construction Specifications</h3>
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <strong>Wall Thickness:</strong>
+                                    <span>200mm (Brick) / 150mm (RCC)</span>
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Mortar:</strong>
+                                    <span>1:3 Cement:Sand</span>
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Concrete Grade:</strong>
+                                    <span>M20 (minimum for RCC)</span>
+                                </div>
+                                <div class="spec-item">
+                                    <strong>Cleaning Interval:</strong>
+                                    <span id="cleaningRecommendation">-</span>
+                                </div>
+                                <div class="spec-item corrected-spec">
+                                    <strong>Minimum Dimensions:</strong>
+                                    <span>900mm × 900mm × 900mm (L×W×D)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="code-references">
+                            <h4>Code References & Corrections</h4>
+                            <p class="code-ref">• IS 2470: Code of practice for design and construction of septic tanks</p>
+                            <p class="code-ref">• IS 1172: Code of basic requirements for water supply, drainage and sanitation</p>
+                            <p class="correction-ref">• <strong>Corrected:</strong> Minimum dimensions updated to 900mm for all sides for practical construction</p>
+                        </div>
+
+                        <div class="result-actions">
+                            <button type="button" class="btn btn--outline" id="downloadBtn">Download Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Messages -->
+                <div class="validation-messages" id="validationMessages" style="display: none;">
+                    <!-- Messages will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
